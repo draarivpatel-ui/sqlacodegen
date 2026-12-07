@@ -29,6 +29,9 @@ Version history
 - Fixed many-to-many link tables leaking onto same-named tables in other schemas, which
   generated invalid relationships and made mapper configuration fail with
   ``NoForeignKeysError``
+- Added ``passive_deletes=True`` to generated one-to-many relationships whose foreign key
+  uses ``ON DELETE CASCADE``, so SQLAlchemy leaves deleting the child rows to the database
+  (`#387 <https://github.com/agronholm/sqlacodegen/issues/387>`_; PR by @draarivpatel-ui)
 
 **4.0.4**
 
